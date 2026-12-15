@@ -6,9 +6,9 @@ export const EVENT = {
   year: 2028,
 
   dates: {
-    start: "2028-02-09",
-    end: "2028-02-12",
-    display: "9–12 February 2028",
+    start: "2028-03-01",
+    end: "2028-03-04",
+    display: "1-4 March 2028",
     days: 4,
   },
 
