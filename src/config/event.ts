@@ -20,7 +20,8 @@ export const EVENT = {
     state: "Delhi",
     country: "India",
     display: "Yashobhoomi, Dwarka, New Delhi",
-    fullDisplay: "Yashobhoomi — India International Convention & Expo Centre, Dwarka, New Delhi, India",
+    fullDisplay:
+      "Yashobhoomi — India International Convention & Expo Centre, Dwarka, New Delhi, India",
   },
 
   // tagline: "Bharat Ka Vision, Corrugation Ka Mission, Expo Mein Milega Har Solution",
@@ -66,14 +67,39 @@ export const EVENT = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://corrupackprintindia.org",
 
   editions: [
-    { number: 1, year: 2024, dates: "7–9 March 2024", venue: "Yashobhoomi, India International Convention & Expo Centre (IICC)", city: "New Delhi", status: "past" as const },
-    { number: 2, year: 2026, dates: "19–22 March 2026", venue: "Hall No. 6, Bombay Exhibition Centre (NESCO)", city: "Goregaon, Mumbai", status: "past" as const },
-    { number: 3, year: 2028, dates: "9–12 February 2028", venue: "Yashobhoomi", city: "New Delhi", status: "current" as const },
+    {
+      number: 1,
+      year: 2024,
+      dates: "7–9 March 2024",
+      venue: "Yashobhoomi, India International Convention & Expo Centre (IICC)",
+      city: "New Delhi",
+      status: "past" as const,
+    },
+    {
+      number: 2,
+      year: 2026,
+      dates: "19–22 March 2026",
+      venue: "Hall No. 6, Bombay Exhibition Centre (NESCO)",
+      city: "Goregaon, Mumbai",
+      status: "past" as const,
+    },
+    {
+      number: 3,
+      year: 2028,
+      dates: "1 - 4 March 2028",
+      venue: "Yashobhoomi",
+      city: "New Delhi",
+      status: "current" as const,
+    },
   ],
 } as const;
 
 export const PRODUCT_CATEGORIES = [
-  { slug: "printing-converting", name: "Printing & Converting", icon: "Printer" },
+  {
+    slug: "printing-converting",
+    name: "Printing & Converting",
+    icon: "Printer",
+  },
   { slug: "flexo", name: "Flexo Printing", icon: "Layers" },
   { slug: "die-cutting", name: "Die Cutting", icon: "Scissors" },
   { slug: "folder-gluer", name: "Folder Gluer", icon: "FoldVertical" },
@@ -81,10 +107,18 @@ export const PRODUCT_CATEGORIES = [
   { slug: "adhesives", name: "Adhesives & Consumables", icon: "Droplets" },
   { slug: "inks", name: "Inks & Coatings", icon: "Palette" },
   { slug: "kraft-paper", name: "Kraft Paper & Board", icon: "FileText" },
-  { slug: "testing-equipment", name: "Testing Equipment", icon: "FlaskConical" },
+  {
+    slug: "testing-equipment",
+    name: "Testing Equipment",
+    icon: "FlaskConical",
+  },
   { slug: "material-handling", name: "Material Handling", icon: "Container" },
   { slug: "spare-parts", name: "Spare Parts", icon: "Cog" },
-  { slug: "sustainable-solutions", name: "Sustainable Solutions", icon: "Leaf" },
+  {
+    slug: "sustainable-solutions",
+    name: "Sustainable Solutions",
+    icon: "Leaf",
+  },
   { slug: "allied-machineries", name: "Allied Machineries", icon: "Factory" },
 ] as const;
 
@@ -98,4 +132,12 @@ export const POST_SHOW_STATS = [
 ] as const;
 
 export const REFERENCE_PREFIX = "CPP28";
-export type FormType = "VIS" | "EXH" | "CON" | "SPO" | "BRO" | "NWS" | "MED" | "CNF";
+export type FormType =
+  | "VIS"
+  | "EXH"
+  | "CON"
+  | "SPO"
+  | "BRO"
+  | "NWS"
+  | "MED"
+  | "CNF";

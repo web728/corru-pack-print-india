@@ -14,9 +14,12 @@ import {
   FormStatus,
   FormErrorSummary,
 } from "@/components/ui/form-field";
-import ReCaptcha, { type ReCaptchaRef } from "@/components/ReCaptcha"; // <-- naya import, apne actual path se adjust karo
+import ReCaptcha, { type ReCaptchaRef } from "@/components/ReCaptcha"; // <-- apne actual path se adjust karo
 import Link from "next/link";
 import { Download } from "lucide-react";
+
+const BROCHURE_URL = "/downloads/3rd_Coru_Pack_Print_India_2028_Brochure.pdf";
+const BROCHURE_FILENAME = "3rd_Coru_Pack_Print_India_2028_Brochure.pdf";
 
 const ROLE_OPTIONS = [
   { value: "Manufacturer", label: "Manufacturer" },
@@ -51,6 +54,16 @@ export function BrochureForm() {
       recaptchaRef.current?.reset();
       setRecaptchaToken(null);
     }
+
+    // Form successfully submit hone ke baad brochure auto-download
+    if (result?.success) {
+      const link = document.createElement("a");
+      link.href = BROCHURE_URL;
+      link.download = BROCHURE_FILENAME;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   }, [result]);
 
   const onSubmit = (data: BrochureFormData) => {
@@ -64,13 +77,21 @@ export function BrochureForm() {
 
   if (result?.success) {
     return (
-      <div className="bg-[#111c38] p-8 rounded-2xl border border-emerald-500/40 shadow-2xl animate-in fade-in zoom-in-95 duration-300">
+      <div className="bg-[#111c38] p-8 rounded-2xl border border-emerald-500/40 shadow-2xl animate-in fade-in zoom-in-95 duration-300 space-y-5">
         <FormStatus
           type="success"
-          title="Request Received"
-          message="The brochure download link will be sent to your email address."
+          title="Thank You!"
+          message="Your brochure download should start automatically. If it doesn't, use the button below."
           referenceNumber={result.referenceNumber}
         />
+        <a
+          href={BROCHURE_URL}
+          download={BROCHURE_FILENAME}
+          className="inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm px-8 py-3.5 rounded-xl shadow-lg shadow-red-600/20 border border-red-500/40 transition-all duration-300"
+        >
+          <span>Download Brochure</span>
+          <Download className="w-4 h-4" />
+        </a>
       </div>
     );
   }
@@ -111,7 +132,7 @@ export function BrochureForm() {
 
       {/* Phone & Company Fields */}
       <div className="grid sm:grid-cols-2 gap-6">
-        <FormField label="Phone Number" name="phone" error={errors.phone} >
+        <FormField label="Phone Number" name="phone" error={errors.phone}>
           <Input
             id="phone"
             type="tel"
@@ -123,7 +144,7 @@ export function BrochureForm() {
           />
         </FormField>
 
-        <FormField label="Company" name="company" error={errors.company} >
+        <FormField label="Company" name="company" error={errors.company}>
           <Input
             id="company"
             {...register("company")}
@@ -136,7 +157,7 @@ export function BrochureForm() {
       </div>
 
       {/* Role Selection */}
-      <FormField label="Role" name="role" error={errors.role} >
+      <FormField label="Role" name="role" error={errors.role}>
         <Select
           id="role"
           {...register("role")}
@@ -158,7 +179,11 @@ export function BrochureForm() {
               label={
                 <span className="text-xs sm:text-sm font-medium text-slate-200">
                   I agree to the{" "}
-                  <Link href="/privacy-policy" className="text-red-400 font-semibold underline hover:text-red-300" target="_blank">
+                  <Link
+                    href="/privacy-policy"
+                    className="text-red-400 font-semibold underline hover:text-red-300"
+                    target="_blank"
+                  >
                     Privacy Policy
                   </Link>
                 </span>

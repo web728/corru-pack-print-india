@@ -2,7 +2,7 @@
 
 Official website for the 3rd Edition of ICPMA Corru Pack Print India Expo — India's premier B2B trade exhibition for corrugated packaging, converting, and print technology.
 
-**Event:** 9–12 February 2028 | **Venue:** Yashobhoomi, Dwarka, New Delhi
+**Event:** 1 - 4 March 2028 | **Venue:** Yashobhoomi, Dwarka, New Delhi
 
 ## Quick Start
 
@@ -22,16 +22,16 @@ Open http://localhost:3000.
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm start` | Start production server |
-| `npm run typecheck` | TypeScript type check |
-| `npm run test` | Run unit tests |
+| Command              | Description                  |
+| -------------------- | ---------------------------- |
+| `npm run dev`        | Start development server     |
+| `npm run build`      | Production build             |
+| `npm start`          | Start production server      |
+| `npm run typecheck`  | TypeScript type check        |
+| `npm run test`       | Run unit tests               |
 | `npm run test:watch` | Run unit tests in watch mode |
-| `npm run test:e2e` | Run Playwright e2e tests |
-| `npm run lint` | Run ESLint |
+| `npm run test:e2e`   | Run Playwright e2e tests     |
+| `npm run lint`       | Run ESLint                   |
 
 ## Tech Stack
 
